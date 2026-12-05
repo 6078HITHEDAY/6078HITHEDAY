@@ -1,0 +1,29 @@
+name: GitHub Metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "github-metrics.svg"
+
+permissions:
+  contents: write
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: github-metrics.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          use_prebuilt_image: yes
+          base: header, activity, community, repositories, metadata
+          config_timezone: Asia/Shanghai
+          config_output: svg
+          config_display: large
+          config_twemoji: yes
